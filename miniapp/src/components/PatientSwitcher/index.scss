@@ -1,0 +1,19 @@
+.patient-switcher {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  margin-bottom: 16px;
+}
+
+.patient-switcher-name {
+  font-size: 28px;
+  font-weight: 600;
+  color: #0f766e;
+}
+
+.patient-switcher-arrow {
+  font-size: 24px;
+  color: #64748b;
+}

@@ -1,0 +1,32 @@
+.patient-card-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.patient-card-name {
+  font-size: 36px;
+  font-weight: 700;
+  color: #0f766e;
+}
+
+.patient-card-row {
+  display: block;
+  font-size: 26px;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+.patient-card-row.warn {
+  color: #b45309;
+}
+
+.patient-card-edit {
+  display: block;
+  margin-top: 16px;
+  font-size: 24px;
+  color: #0d9488;
+  text-align: right;
+}

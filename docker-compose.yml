@@ -1,0 +1,24 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: medinote-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: medinote
+      MYSQL_DATABASE: medinote
+    ports:
+      - '3306:3306'
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+  redis:
+    image: redis:7-alpine
+    container_name: medinote-redis
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+
+volumes:
+  mysql_data:

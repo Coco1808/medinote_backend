@@ -1,0 +1,13 @@
+.ui-fab-wrap {
+  display: flex;
+  justify-content: flex-end;
+  padding: 24px 32px;
+  pointer-events: none;
+}
+
+.ui-fab {
+  pointer-events: auto;
+  width: 96px !important;
+  height: 96px !important;
+  box-shadow: 0 8px 24px rgba(13, 148, 136, 0.35);
+}

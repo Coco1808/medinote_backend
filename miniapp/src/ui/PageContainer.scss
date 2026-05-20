@@ -1,0 +1,10 @@
+.ui-page {
+  min-height: 100vh;
+  padding: 24px;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+.ui-page--fab {
+  padding-bottom: calc(160px + env(safe-area-inset-bottom));
+}

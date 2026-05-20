@@ -1,0 +1,33 @@
+.profile-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 24px 32px;
+  margin-bottom: 24px;
+  background: linear-gradient(180deg, #ccfbf1 0%, #f0fdfa 100%);
+  border-radius: 16px;
+}
+
+.profile-avatar {
+  background: linear-gradient(135deg, #14b8a6, #0d9488) !important;
+  color: #fff !important;
+  font-size: 40px;
+  margin-bottom: 16px;
+}
+
+.profile-name {
+  font-size: 36px;
+  font-weight: 600;
+  color: #0f766e;
+}
+
+.profile-phone {
+  font-size: 26px;
+  color: #64748b;
+  margin-top: 8px;
+}
+
+.profile-login-btn {
+  margin-top: 24px;
+  width: 80%;
+}

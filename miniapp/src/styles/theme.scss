@@ -1,0 +1,22 @@
+// MediNote 主题（基于 Taroify 变量覆盖）
+page {
+  --app-bg: #f0fdfa;
+  --app-primary: #0d9488;
+  --app-primary-light: #14b8a6;
+  --app-text: #1e293b;
+  --app-text-secondary: #64748b;
+  background: var(--app-bg);
+  color: var(--app-text);
+  font-size: 28px;
+}
+
+// Taroify 品牌色
+:root,
+page {
+  --van-primary-color: #0d9488;
+  --van-success-color: #14b8a6;
+  --van-danger-color: #ef4444;
+  --van-warning-color: #f59e0b;
+  --van-background-color: #f0fdfa;
+  --van-active-color: #ccfbf1;
+}

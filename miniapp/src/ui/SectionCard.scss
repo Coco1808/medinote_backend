@@ -1,0 +1,24 @@
+.ui-section {
+  margin-bottom: 24px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 4px 20px rgba(13, 148, 136, 0.06);
+}
+
+.ui-section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 28px 0;
+}
+
+.ui-section__title {
+  font-size: 32px;
+  font-weight: 600;
+  color: #0f766e;
+}
+
+.ui-section__body {
+  padding: 8px 0 4px;
+}

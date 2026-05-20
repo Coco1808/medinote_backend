@@ -1,0 +1,62 @@
+export default defineAppConfig({
+  pages: [
+    'pages/index/index',
+    'pages/patient/index/index',
+    'pages/reminders/index/index',
+    'pages/family/index/index',
+    'pages/profile/index/index',
+    'pages/patient/edit/index',
+    'pages/medical-record/form/index',
+    'pages/medication/form/index',
+    'pages/checkup/form/index',
+    'pages/doctor-order/form/index',
+    'pages/reminder/form/index',
+    'pages/family/accept/index',
+    'pages/timeline/index/index',
+  ],
+  window: {
+    backgroundTextStyle: 'light',
+    navigationBarBackgroundColor: '#0d9488',
+    navigationBarTitleText: 'MediNote',
+    navigationBarTextStyle: 'white',
+    backgroundColor: '#f0fdfa',
+  },
+  tabBar: {
+    color: '#64748b',
+    selectedColor: '#0d9488',
+    backgroundColor: '#ffffff',
+    borderStyle: 'black',
+    list: [
+      {
+        pagePath: 'pages/index/index',
+        text: '首页',
+        iconPath: 'assets/tab-home.png',
+        selectedIconPath: 'assets/tab-home-active.png',
+      },
+      {
+        pagePath: 'pages/patient/index/index',
+        text: '档案',
+        iconPath: 'assets/tab-patient.png',
+        selectedIconPath: 'assets/tab-patient-active.png',
+      },
+      {
+        pagePath: 'pages/reminders/index/index',
+        text: '提醒',
+        iconPath: 'assets/tab-remind.png',
+        selectedIconPath: 'assets/tab-remind-active.png',
+      },
+      {
+        pagePath: 'pages/family/index/index',
+        text: '家人',
+        iconPath: 'assets/tab-family.png',
+        selectedIconPath: 'assets/tab-family-active.png',
+      },
+      {
+        pagePath: 'pages/profile/index/index',
+        text: '我的',
+        iconPath: 'assets/tab-profile.png',
+        selectedIconPath: 'assets/tab-profile-active.png',
+      },
+    ],
+  },
+});
