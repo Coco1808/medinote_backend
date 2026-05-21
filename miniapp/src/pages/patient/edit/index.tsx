@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { View } from '@tarojs/components';
 import Taro, { useRouter } from '@tarojs/taro';
-import { Form, Cell } from '@taroify/core';
 import {
   PageContainer,
+  FormGroup,
   FormInputField,
   FormTextareaField,
   FormDateField,
@@ -14,6 +14,8 @@ import { patientApi } from '@/services/patient';
 import { useAppStore } from '@/store/app';
 import { GENDER_OPTIONS } from '@/constants';
 import { showSuccess, showFail } from '@/utils/toast';
+import { navigateBackAfterSave } from '@/utils/navigate';
+import { afterFirstPaint } from '@/utils/render';
 
 export default function PatientEditPage() {
   const router = useRouter();
@@ -34,16 +36,18 @@ export default function PatientEditPage() {
   useEffect(() => {
     if (id) {
       patientApi.get(id).then((p) => {
-        setForm({
-          name: p.name,
-          genderLabel:
-            GENDER_OPTIONS.find((g) => g.value === p.gender)?.label || '未知',
-          birthDate: p.birthDate || '',
-          bloodType: p.bloodType || '',
-          allergyHistory: p.allergyHistory || '',
-          majorMedicalHistory: p.majorMedicalHistory || '',
-          emergencyContact: p.emergencyContact || '',
-          emergencyPhone: p.emergencyPhone || '',
+        afterFirstPaint(() => {
+          setForm({
+            name: p.name,
+            genderLabel:
+              GENDER_OPTIONS.find((g) => g.value === p.gender)?.label || '未知',
+            birthDate: p.birthDate || '',
+            bloodType: p.bloodType || '',
+            allergyHistory: p.allergyHistory || '',
+            majorMedicalHistory: p.majorMedicalHistory || '',
+            emergencyContact: p.emergencyContact || '',
+            emergencyPhone: p.emergencyPhone || '',
+          });
         });
       });
     }
@@ -77,7 +81,7 @@ export default function PatientEditPage() {
       }
       await loadPatients();
       showSuccess('保存成功');
-      setTimeout(() => Taro.navigateBack(), 500);
+      navigateBackAfterSave();
     } catch (e: unknown) {
       showFail(e instanceof Error ? e.message : '保存失败');
     } finally {
@@ -87,8 +91,7 @@ export default function PatientEditPage() {
 
   return (
     <PageContainer className="form-page">
-      <Form>
-        <Cell.Group inset>
+      <FormGroup>
           <FormInputField
             label="姓名"
             required
@@ -133,8 +136,7 @@ export default function PatientEditPage() {
             value={form.emergencyPhone}
             onChange={(v) => set('emergencyPhone', v)}
           />
-        </Cell.Group>
-      </Form>
+      </FormGroup>
       <View style={{ height: 160 }} />
       <FormActions submitText="保存" loading={submitting} onSubmit={submit} />
     </PageContainer>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import { Cell, Switch, Dialog, NoticeBar } from '@taroify/core';
 import {
@@ -94,7 +95,7 @@ export default function FamilyPage() {
           {inviteCode && (
             <Cell.Group inset>
               <Cell title="邀请码">
-                <Cell.Value className="family-invite-code">{inviteCode}</Cell.Value>
+                <View className="family-invite-code">{inviteCode}</View>
               </Cell>
             </Cell.Group>
           )}

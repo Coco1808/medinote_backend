@@ -1,5 +1,6 @@
 import Taro from '@tarojs/taro';
 import { STORAGE_KEYS } from '@/constants';
+import { useAppStore } from '@/store/app';
 
 const BASE_URL =
   (typeof process !== 'undefined' && process.env.TARO_APP_API) ||
@@ -21,6 +22,20 @@ export class ApiError extends Error {
   }
 }
 
+let handling401 = false;
+
+function clearAuthSession() {
+  Taro.removeStorageSync(STORAGE_KEYS.TOKEN);
+  Taro.removeStorageSync(STORAGE_KEYS.USER);
+  Taro.removeStorageSync(STORAGE_KEYS.PATIENT_ID);
+  useAppStore.setState({
+    user: null,
+    patients: [],
+    currentPatient: null,
+    currentPatientId: null,
+  });
+}
+
 export async function request<T>(options: RequestOptions): Promise<T> {
   const { url, method = 'GET', data, auth = true } = options;
   const header: Record<string, string> = {
@@ -39,22 +54,26 @@ export async function request<T>(options: RequestOptions): Promise<T> {
     header,
   });
 
-  if (res.statusCode === 401) {
-    Taro.removeStorageSync(STORAGE_KEYS.TOKEN);
-    Taro.removeStorageSync(STORAGE_KEYS.USER);
-    Taro.showToast({ title: '请重新登录', icon: 'none' });
-    setTimeout(() => {
-      Taro.reLaunch({ url: '/pages/profile/index/index' });
-    }, 500);
-    throw new ApiError('未授权', 401);
+  const parseMessage = () => {
+    const msg =
+      (res.data as { message?: string | string[] })?.message || '请求失败';
+    return Array.isArray(msg) ? msg[0] : String(msg);
+  };
+
+  if (res.statusCode === 401 && auth) {
+    clearAuthSession();
+    if (!handling401) {
+      handling401 = true;
+      Taro.showToast({ title: '登录已过期，请重新登录', icon: 'none' });
+      setTimeout(() => {
+        handling401 = false;
+      }, 2000);
+    }
+    throw new ApiError(parseMessage(), 401);
   }
 
   if (res.statusCode >= 400) {
-    const msg =
-      (res.data as { message?: string | string[] })?.message ||
-      '请求失败';
-    const text = Array.isArray(msg) ? msg[0] : msg;
-    throw new ApiError(String(text), res.statusCode);
+    throw new ApiError(parseMessage(), res.statusCode);
   }
 
   return res.data as T;

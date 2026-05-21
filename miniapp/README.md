@@ -20,7 +20,28 @@ npm install
 npm run dev:weapp
 ```
 
-用微信开发者工具打开 **`miniapp/dist`** 目录。
+用微信开发者工具导入项目，目录选 **`miniapp`**（不要只选 `dist`，否则易进入游客模式）。
+
+编译后 `dist/project.config.json` 会自动带上 AppID **`wx4783a1faf16901bd`**；若你坚持只打开 `dist` 目录，也可正常识别 AppID。
+
+### 微信小程序 AppID
+
+本项目统一使用：**`wx4783a1faf16901bd`**
+
+| 位置 | 说明 |
+|------|------|
+| `project.config.json` | 开发者工具项目配置（导入 `miniapp` 目录） |
+| `project.config.dist.json` | 复制到 `dist/`，供只打开 dist 时使用 |
+| `project.private.config.json` | 私有配置，含同一 AppID |
+| `config/dev.ts` → `TARO_APP_ID` | 构建环境变量 |
+| `backend/.env` → `WECHAT_APP_ID` | 后端微信登录（须与上一致） |
+
+### 消除「游客模式」警告
+
+1. 开发者工具右上角 **登录** 微信（须为该小程序管理员/开发者）
+2. 详情 → 基本信息 → AppID 显示为 `wx4783a1faf16901bd`（勿用测试号/游客）
+3. [微信公众平台](https://mp.weixin.qq.com/) 确认该 AppID 归属你的账号
+4. **清除缓存 → 全部清除** 后重新编译
 
 ### 本地调试注意
 
@@ -59,4 +80,4 @@ npm run dev:weapp
 ## 配置
 
 - `config/dev.ts` / `config/prod.ts`：API 地址
-- `project.config.json`：替换 `appid` 为你的小程序 AppID
+- AppID 已固定为 `wx4783a1faf16901bd`（见上表）；更换小程序时须同步改 `project.config*.json` 与 `backend/.env`

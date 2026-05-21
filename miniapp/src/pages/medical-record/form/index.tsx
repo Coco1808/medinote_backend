@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
 import { View } from '@tarojs/components';
 import Taro, { useRouter } from '@tarojs/taro';
-import { Form, Cell, Dialog } from '@taroify/core';
+import { Dialog } from '@taroify/core';
 import {
   PageContainer,
+  FormGroup,
   FormInputField,
   FormTextareaField,
   FormDateField,
@@ -12,6 +13,7 @@ import {
 import { medicalApi } from '@/services/medical';
 import { usePatientId } from '@/hooks/usePatientId';
 import { showSuccess, showFail } from '@/utils/toast';
+import { navigateBackAfterSave, safeNavigateBack } from '@/utils/navigate';
 
 export default function MedicalRecordFormPage() {
   const router = useRouter();
@@ -62,7 +64,7 @@ export default function MedicalRecordFormPage() {
         await medicalApi.create(patientId, form);
       }
       showSuccess('已保存');
-      setTimeout(() => Taro.navigateBack(), 500);
+      navigateBackAfterSave();
     } catch (e: unknown) {
       showFail(e instanceof Error ? e.message : '保存失败');
     } finally {
@@ -77,15 +79,14 @@ export default function MedicalRecordFormPage() {
       message: '删除后无法恢复',
       onConfirm: async () => {
         await medicalApi.remove(patientId, recordId);
-        Taro.navigateBack();
+        safeNavigateBack();
       },
     });
   };
 
   return (
     <PageContainer className="form-page">
-      <Form>
-        <Cell.Group inset>
+      <FormGroup>
           <FormDateField
             label="就诊日期"
             required
@@ -98,8 +99,7 @@ export default function MedicalRecordFormPage() {
           <FormTextareaField label="主诉" value={form.chiefComplaint} onChange={(v) => set('chiefComplaint', v)} />
           <FormTextareaField label="诊断" value={form.diagnosis} onChange={(v) => set('diagnosis', v)} />
           <FormDateField label="下次复诊" value={form.nextFollowup} onChange={(v) => set('nextFollowup', v)} />
-        </Cell.Group>
-      </Form>
+      </FormGroup>
       <View style={{ height: 160 }} />
       <FormActions
         loading={submitting}

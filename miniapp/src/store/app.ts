@@ -35,13 +35,19 @@ export const useAppStore = create<AppState>((set, get) => ({
       patients.find((p) => p.id === savedId) || patients[0] || null;
 
     if (target) {
-      await get().setCurrentPatient(target.id);
+      const { currentPatientId } = get();
+      if (currentPatientId !== target.id) {
+        await get().setCurrentPatient(target.id);
+      }
     } else {
       set({ currentPatientId: null, currentPatient: null, isOwner: true });
     }
   },
 
   setCurrentPatient: async (id: string) => {
+    if (get().currentPatientId === id && get().currentPatient) {
+      return;
+    }
     Taro.setStorageSync(STORAGE_KEYS.PATIENT_ID, id);
     const detail = await patientApi.get(id);
     const user = get().user;

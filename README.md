@@ -27,7 +27,7 @@ npm run start:dev
 
 ### 3. 开发环境登录
 
-未配置微信 AppId 时，`POST /api/v1/auth/wechat-login` 使用任意 `code`，会生成 `dev_{code}` 的 mock 用户。
+小程序 AppID：**`wx4783a1faf16901bd`**（`miniapp/project.config.json` 与 `backend/.env` 中 `WECHAT_APP_ID`）。本地设 `WECHAT_DEV_MOCK=true` 时，`wechat-login` 不请求微信服务器，用 `dev_{code}` mock 用户。
 
 ```json
 { "code": "test001", "nickName": "测试用户" }

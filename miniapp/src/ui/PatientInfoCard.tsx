@@ -1,3 +1,4 @@
+import { View } from '@tarojs/components';
 import { Cell, Tag } from '@taroify/core';
 import Taro from '@tarojs/taro';
 import type { Patient } from '@/types';
@@ -35,22 +36,18 @@ export function PatientInfoCard({ patient, readonly }: Props) {
             .join(' · ') || '点击完善档案信息'
         }
       >
-        <Cell.Value>
-          <Tag color="primary" variant="outlined" style={{ marginRight: 8 }}>
-            {genderLabel}
+        <Tag color="primary" variant="outlined" style={{ marginRight: 8 }}>
+          {genderLabel}
+        </Tag>
+        {patient.bloodType && (
+          <Tag color="success" variant="outlined">
+            {patient.bloodType}
           </Tag>
-          {patient.bloodType && (
-            <Tag color="success" variant="outlined">
-              {patient.bloodType}
-            </Tag>
-          )}
-        </Cell.Value>
+        )}
       </Cell>
       {patient.allergyHistory && (
         <Cell title="过敏史">
-          <Cell.Value className="ui-patient-card__warn">
-            {patient.allergyHistory}
-          </Cell.Value>
+          <View className="ui-patient-card__warn">{patient.allergyHistory}</View>
         </Cell>
       )}
     </Cell.Group>

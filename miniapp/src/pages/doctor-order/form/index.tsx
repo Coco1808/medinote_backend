@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { View } from '@tarojs/components';
 import Taro, { useRouter } from '@tarojs/taro';
-import { Form, Cell } from '@taroify/core';
 import {
   PageContainer,
+  FormGroup,
   FormTextareaField,
   FormDateField,
   FormPickerField,
@@ -14,6 +14,7 @@ import { doctorOrderApi } from '@/services/doctorOrder';
 import { usePatientId } from '@/hooks/usePatientId';
 import { ORDER_CATEGORIES } from '@/constants';
 import { showSuccess, showFail } from '@/utils/toast';
+import { navigateBackAfterSave } from '@/utils/navigate';
 
 export default function DoctorOrderFormPage() {
   const router = useRouter();
@@ -67,7 +68,7 @@ export default function DoctorOrderFormPage() {
         await doctorOrderApi.create(patientId, payload);
       }
       showSuccess('已保存');
-      setTimeout(() => Taro.navigateBack(), 500);
+      navigateBackAfterSave();
     } catch (e: unknown) {
       showFail(e instanceof Error ? e.message : '保存失败');
     } finally {
@@ -77,8 +78,7 @@ export default function DoctorOrderFormPage() {
 
   return (
     <PageContainer className="form-page">
-      <Form>
-        <Cell.Group inset>
+      <FormGroup>
           <FormPickerField
             label="分类"
             value={form.category}
@@ -91,8 +91,7 @@ export default function DoctorOrderFormPage() {
           {form.isTodo && (
             <FormDateField label="待办日期" value={form.todoDate} onChange={(v) => set('todoDate', v)} />
           )}
-        </Cell.Group>
-      </Form>
+      </FormGroup>
       <View style={{ height: 160 }} />
       <FormActions loading={submitting} onSubmit={submit} />
     </PageContainer>

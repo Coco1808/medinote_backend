@@ -1,14 +1,17 @@
 import { View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import { Cell, Avatar, Dialog } from '@taroify/core';
-import { UserOutlined, FriendsOutlined, PhoneOutlined, InfoOutlined } from '@taroify/icons';
+import UserOutlined from '@taroify/icons/UserOutlined';
+import FriendsOutlined from '@taroify/icons/FriendsOutlined';
+import PhoneOutlined from '@taroify/icons/PhoneOutlined';
+import InfoOutlined from '@taroify/icons/InfoOutlined';
 import {
   PageContainer,
   SectionCard,
   AppButton,
 } from '@/ui';
 import { useAppStore } from '@/store/app';
-import { ensureLogin } from '@/utils/auth';
+import { ensureLogin, restoreUserFromStorage } from '@/utils/auth';
 import { STORAGE_KEYS } from '@/constants';
 import { showSuccess } from '@/utils/toast';
 import './index.scss';
@@ -19,16 +22,22 @@ export default function ProfilePage() {
   const setUser = useAppStore((s) => s.setUser);
   const loadPatients = useAppStore((s) => s.loadPatients);
 
-  useDidShow(async () => {
-    await ensureLogin();
-    await loadPatients();
+  useDidShow(() => {
+    restoreUserFromStorage();
+    const token = Taro.getStorageSync(STORAGE_KEYS.TOKEN);
+    if (!token) return;
+    void loadPatients().catch(() => {});
   });
 
   const login = async () => {
     const ok = await ensureLogin();
     if (ok) {
-      await loadPatients();
-      showSuccess('登录成功');
+      try {
+        await loadPatients();
+        showSuccess('登录成功');
+      } catch {
+        showSuccess('登录成功');
+      }
     }
   };
 

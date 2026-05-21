@@ -1,4 +1,6 @@
 export { PageContainer } from './PageContainer';
+export { FormGroup } from './FormGroup';
+export { BottomPopup } from './BottomPopup';
 export { SectionCard } from './SectionCard';
 export { EmptyState } from './EmptyState';
 export { AppButton } from './AppButton';

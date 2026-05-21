@@ -12,10 +12,24 @@ const config = {
   sourceRoot: 'src',
   outputRoot: 'dist',
   plugins: ['@tarojs/plugin-framework-react'],
-  defineConstants: {},
-  copy: { patterns: [], options: {} },
+  defineConstants: {
+    WECHAT_APP_ID: '"wx4783a1faf16901bd"',
+  },
+  copy: {
+    patterns: [
+      { from: 'project.config.dist.json', to: 'dist/project.config.json' },
+      { from: 'project.private.config.json', to: 'dist/project.private.config.json' },
+    ],
+    options: {},
+  },
   framework: 'react',
-  compiler: 'webpack5',
+  // prebundle 与 babel-plugin-import 同时处理 @taroify 会导致组件为 undefined、页面白屏
+  compiler: {
+    type: 'webpack5',
+    prebundle: {
+      enable: false,
+    },
+  },
   cache: { enable: false },
   mini: {
     postcss: {
@@ -24,6 +38,12 @@ const config = {
         enable: false,
         config: { namingPattern: 'module', generateScopedName: '[name]__[local]___[hash:base64:5]' },
       },
+    },
+    webpackChain(chain) {
+      chain.plugin('miniCssExtractPlugin').tap((args) => {
+        args[0] = { ...args[0], ignoreOrder: true };
+        return args;
+      });
     },
   },
   h5: {
@@ -35,6 +55,12 @@ const config = {
         enable: false,
         config: { namingPattern: 'module', generateScopedName: '[name]__[local]___[hash:base64:5]' },
       },
+    },
+    webpackChain(chain) {
+      chain.plugin('miniCssExtractPlugin').tap((args) => {
+        args[0] = { ...args[0], ignoreOrder: true };
+        return args;
+      });
     },
   },
   alias: {

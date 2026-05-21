@@ -73,11 +73,9 @@ export default function RemindersPage() {
                   })
                 }
               >
-                <Cell.Value>
-                  <Tag color="primary" variant="outlined">
-                    {typeLabel(r.type)}
-                  </Tag>
-                </Cell.Value>
+                <Tag color="primary" variant="outlined">
+                  {typeLabel(r.type)}
+                </Tag>
                 {isOwner && (
                   <Flex justify="end" style={{ marginTop: 8 }}>
                     <Button

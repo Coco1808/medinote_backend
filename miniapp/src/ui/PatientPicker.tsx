@@ -1,6 +1,7 @@
 import { useState } from 'react';
+import { View } from '@tarojs/components';
+import { useDidHide } from '@tarojs/taro';
 import { Cell, ActionSheet } from '@taroify/core';
-import { ArrowDown } from '@taroify/icons';
 import { useAppStore } from '@/store/app';
 import './PatientPicker.scss';
 
@@ -10,28 +11,37 @@ export function PatientPicker() {
   const setCurrentPatient = useAppStore((s) => s.setCurrentPatient);
   const [open, setOpen] = useState(false);
 
-  if (patients.length === 0) return null;
+  useDidHide(() => setOpen(false));
+
+  if (patients.length === 0) {
+    return <View className="ui-patient-picker ui-patient-picker--empty" />;
+  }
 
   if (patients.length === 1 && currentPatient) {
     return (
       <Cell className="ui-patient-picker ui-patient-picker--single" title="当前患者">
-        <Cell.Value>{currentPatient.name}</Cell.Value>
+        {currentPatient.name}
       </Cell>
     );
   }
 
   return (
-    <>
+    <View className="ui-patient-picker-wrap">
       <Cell
         className="ui-patient-picker"
         title="当前患者"
         clickable
-        rightIcon={<ArrowDown />}
+        isLink
+        arrowDirection="down"
         onClick={() => setOpen(true)}
       >
-        <Cell.Value>{currentPatient?.name || '请选择'}</Cell.Value>
+        {currentPatient?.name || '请选择'}
       </Cell>
-      <ActionSheet open={open} onClose={setOpen} onCancel={() => setOpen(false)}>
+      <ActionSheet
+        open={open}
+        onClose={() => setOpen(false)}
+        onCancel={() => setOpen(false)}
+      >
         <ActionSheet.Header>选择患者</ActionSheet.Header>
         {patients.map((p) => (
           <ActionSheet.Action
@@ -46,6 +56,6 @@ export function PatientPicker() {
         ))}
         <ActionSheet.Button type="cancel">取消</ActionSheet.Button>
       </ActionSheet>
-    </>
+    </View>
   );
 }

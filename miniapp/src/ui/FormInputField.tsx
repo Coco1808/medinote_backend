@@ -1,4 +1,6 @@
-import { Input, Field } from '@taroify/core';
+import { Input } from '@tarojs/components';
+import { Cell } from '@taroify/core';
+import './FormField.scss';
 
 interface Props {
   label: string;
@@ -18,13 +20,14 @@ export function FormInputField({
   type = 'text',
 }: Props) {
   return (
-    <Field label={required ? `${label} *` : label}>
+    <Cell title={required ? `${label} *` : label}>
       <Input
+        className="ui-form-field__input"
         value={value}
-        placeholder={placeholder || `请输入${label}`}
         type={type}
-        onChange={(e) => onChange(e.detail.value)}
+        placeholder={placeholder || `请输入${label}`}
+        onInput={(e) => onChange(e.detail.value)}
       />
-    </Field>
+    </Cell>
   );
 }

@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { View } from '@tarojs/components';
 import Taro, { useRouter } from '@tarojs/taro';
-import { Form, Cell } from '@taroify/core';
 import {
   PageContainer,
+  FormGroup,
   FormInputField,
   FormTextareaField,
   FormDateField,
@@ -14,6 +14,7 @@ import { reminderApi } from '@/services/reminder';
 import { usePatientId } from '@/hooks/usePatientId';
 import { REMINDER_TYPES, REPEAT_TYPES } from '@/constants';
 import { showSuccess, showFail } from '@/utils/toast';
+import { navigateBackAfterSave } from '@/utils/navigate';
 
 export default function ReminderFormPage() {
   const router = useRouter();
@@ -78,7 +79,7 @@ export default function ReminderFormPage() {
         await reminderApi.create(patientId, data);
       }
       showSuccess('已保存');
-      setTimeout(() => Taro.navigateBack(), 500);
+      navigateBackAfterSave();
     } catch (e: unknown) {
       showFail(e instanceof Error ? e.message : '保存失败');
     } finally {
@@ -88,8 +89,7 @@ export default function ReminderFormPage() {
 
   return (
     <PageContainer className="form-page">
-      <Form>
-        <Cell.Group inset>
+      <FormGroup>
           <FormPickerField
             label="类型"
             value={form.typeLabel}
@@ -126,8 +126,7 @@ export default function ReminderFormPage() {
           />
           <FormDateField label="开始日期" required value={form.startDate} onChange={(v) => set('startDate', v)} />
           <FormDateField label="结束日期" value={form.endDate} onChange={(v) => set('endDate', v)} />
-        </Cell.Group>
-      </Form>
+      </FormGroup>
       <View style={{ height: 160 }} />
       <FormActions loading={submitting} onSubmit={submit} />
     </PageContainer>

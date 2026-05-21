@@ -1,5 +1,5 @@
 import { FixedView, Button } from '@taroify/core';
-import { Plus } from '@taroify/icons';
+import Plus from '@taroify/icons/Plus';
 import './FabAdd.scss';
 
 interface Props {

@@ -1,0 +1,15 @@
+{
+  "miniprogramRoot": "./",
+  "projectname": "medinote",
+  "description": "MediNote 病例管理与用药提醒",
+  "appid": "wx4783a1faf16901bd",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "compileHotReLoad": false,
+    "postcss": false,
+    "minified": false
+  },
+  "compileType": "miniprogram"
+}

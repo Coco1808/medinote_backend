@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { Cell, Picker, Popup, Field } from '@taroify/core';
+import { Picker, View } from '@tarojs/components';
+import { Cell } from '@taroify/core';
+import './FormField.scss';
 
 interface Props {
   label: string;
@@ -9,31 +10,35 @@ interface Props {
 }
 
 export function FormPickerField({ label, value, options, onChange }: Props) {
-  const [open, setOpen] = useState(false);
   const index = Math.max(0, options.indexOf(value));
+  const display = value || '请选择';
+
+  if (options.length === 0) {
+    return (
+      <Cell title={label}>
+        <View className="ui-form-field__value ui-form-field__value--muted">无可选项</View>
+      </Cell>
+    );
+  }
 
   return (
-    <>
-      <Field label={label} isLink clickable onClick={() => setOpen(true)}>
-        <Cell.Value>{value || '请选择'}</Cell.Value>
-      </Field>
-      <Popup open={open} rounded placement="bottom" onClose={setOpen}>
-        <Picker
-          columns={options}
-          defaultValue={options[index]}
-          onConfirm={(v) => {
-            onChange(String(v[0]));
-            setOpen(false);
-          }}
-          onCancel={() => setOpen(false)}
+    <Picker
+      mode="selector"
+      range={options}
+      value={index}
+      onChange={(e) => {
+        const i = Number(e.detail.value);
+        if (options[i] !== undefined) onChange(options[i]);
+      }}
+    >
+      <Cell title={label} isLink clickable>
+        <View
+          className="ui-form-field__value"
+          style={{ color: value ? '#323233' : '#c8c9cc' }}
         >
-          <Picker.Toolbar>
-            <Picker.Button>取消</Picker.Button>
-            <Picker.Title>{label}</Picker.Title>
-            <Picker.Button>确认</Picker.Button>
-          </Picker.Toolbar>
-        </Picker>
-      </Popup>
-    </>
+          {display}
+        </View>
+      </Cell>
+    </Picker>
   );
 }

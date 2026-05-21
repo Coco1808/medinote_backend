@@ -1,4 +1,4 @@
-import { Tabs } from '@taroify/core';
+import { View } from '@tarojs/components';
 import './AppTabs.scss';
 
 export interface TabItem<T extends string> {
@@ -12,20 +12,23 @@ interface Props<T extends string> {
   onChange: (key: T) => void;
 }
 
+/** 自定义 Tab 栏（避免 Taroify Tabs 在小程序上与外部列表联动导致反复 onChange/刷新） */
 export function AppTabs<T extends string>({ items, active, onChange }: Props<T>) {
-  const index = items.findIndex((t) => t.key === active);
   return (
-    <Tabs
-      className="ui-tabs"
-      value={index >= 0 ? index : 0}
-      onChange={(i) => onChange(items[i as number].key)}
-      color="primary"
-      animated
-      swipeable
-    >
-      {items.map((tab) => (
-        <Tabs.TabPane key={tab.key} title={tab.title} />
+    <View className="ui-tabs">
+      {items.map((item) => (
+        <View
+          key={item.key}
+          className={
+            active === item.key ? 'ui-tabs__item ui-tabs__item--active' : 'ui-tabs__item'
+          }
+          onClick={() => {
+            if (item.key !== active) onChange(item.key);
+          }}
+        >
+          {item.title}
+        </View>
       ))}
-    </Tabs>
+    </View>
   );
 }

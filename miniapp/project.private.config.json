@@ -1,0 +1,9 @@
+{
+  "description": "MediNote 私有项目配置",
+  "projectname": "medinote",
+  "appid": "wx4783a1faf16901bd",
+  "setting": {
+    "urlCheck": false,
+    "compileHotReLoad": false
+  }
+}

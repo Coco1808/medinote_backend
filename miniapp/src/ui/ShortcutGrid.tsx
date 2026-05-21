@@ -1,16 +1,15 @@
+import type { ReactNode } from 'react';
 import { Grid } from '@taroify/core';
-import {
-  RecordsOutlined,
-  NotesOutlined,
-  CalendarOutlined,
-  BulbOutlined,
-} from '@taroify/icons';
+import RecordsOutlined from '@taroify/icons/RecordsOutlined';
+import NotesOutlined from '@taroify/icons/NotesOutlined';
+import CalendarOutlined from '@taroify/icons/CalendarOutlined';
+import BulbOutlined from '@taroify/icons/BulbOutlined';
 import './ShortcutGrid.scss';
 
 export interface ShortcutItem {
   key: string;
   text: string;
-  icon: React.ReactNode;
+  icon: ReactNode;
   onClick: () => void;
 }
 

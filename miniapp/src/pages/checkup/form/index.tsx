@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { View } from '@tarojs/components';
 import Taro, { useRouter } from '@tarojs/taro';
-import { Form, Cell } from '@taroify/core';
 import {
   PageContainer,
+  FormGroup,
   FormInputField,
   FormTextareaField,
   FormDateField,
@@ -13,6 +13,7 @@ import {
 import { checkupApi } from '@/services/checkup';
 import { usePatientId } from '@/hooks/usePatientId';
 import { showSuccess, showFail } from '@/utils/toast';
+import { navigateBackAfterSave } from '@/utils/navigate';
 
 export default function CheckupFormPage() {
   const router = useRouter();
@@ -70,7 +71,7 @@ export default function CheckupFormPage() {
         await checkupApi.create(patientId, payload);
       }
       showSuccess('已保存');
-      setTimeout(() => Taro.navigateBack(), 500);
+      navigateBackAfterSave();
     } catch (e: unknown) {
       showFail(e instanceof Error ? e.message : '保存失败');
     } finally {
@@ -80,21 +81,19 @@ export default function CheckupFormPage() {
 
   return (
     <PageContainer className="form-page">
-      <Form>
-        <Cell.Group inset>
+      <FormGroup>
           <FormInputField label="检查项目" required value={form.itemName} onChange={(v) => set('itemName', v)} />
           <FormInputField label="检查机构" value={form.institution} onChange={(v) => set('institution', v)} />
           <FormDateField label="计划日期" required value={form.scheduledDate} onChange={(v) => set('scheduledDate', v)} />
           <FormTextareaField label="注意事项" value={form.notes} onChange={(v) => set('notes', v)} placeholder="空腹、停药等" />
           <FormSwitchField label="已完成" checked={form.status} onChange={(v) => set('status', v)} />
-          {form.status && (
-            <>
+          {form.status ? (
+            <View>
               <FormDateField label="完成日期" value={form.completedDate} onChange={(v) => set('completedDate', v)} />
               <FormTextareaField label="结果摘要" value={form.resultSummary} onChange={(v) => set('resultSummary', v)} />
-            </>
-          )}
-        </Cell.Group>
-      </Form>
+            </View>
+          ) : null}
+      </FormGroup>
       <View style={{ height: 160 }} />
       <FormActions loading={submitting} onSubmit={submit} />
     </PageContainer>

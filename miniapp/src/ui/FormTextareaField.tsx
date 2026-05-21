@@ -1,4 +1,6 @@
-import { Textarea, Field } from '@taroify/core';
+import { Textarea } from '@tarojs/components';
+import { Cell } from '@taroify/core';
+import './FormField.scss';
 
 interface Props {
   label: string;
@@ -16,14 +18,15 @@ export function FormTextareaField({
   rows = 3,
 }: Props) {
   return (
-    <Field label={label}>
+    <Cell title={label}>
       <Textarea
+        className="ui-form-field__textarea"
         value={value}
         placeholder={placeholder || `请输入${label}`}
         maxlength={500}
-        onChange={(e) => onChange(e.detail.value)}
+        onInput={(e) => onChange(e.detail.value)}
         style={{ minHeight: `${rows * 48}rpx` }}
       />
-    </Field>
+    </Cell>
   );
 }

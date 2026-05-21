@@ -1,4 +1,4 @@
-import { Switch, Field } from '@taroify/core';
+import { Cell, Switch } from '@taroify/core';
 
 interface Props {
   label: string;
@@ -8,8 +8,8 @@ interface Props {
 
 export function FormSwitchField({ label, checked, onChange }: Props) {
   return (
-    <Field label={label}>
+    <Cell title={label}>
       <Switch checked={checked} onChange={onChange} />
-    </Field>
+    </Cell>
   );
 }

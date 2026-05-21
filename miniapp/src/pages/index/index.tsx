@@ -13,6 +13,7 @@ import { useAppStore } from '@/store/app';
 import { reminderApi } from '@/services/reminder';
 import { ensureLogin } from '@/utils/auth';
 import { showSuccess, showFail } from '@/utils/toast';
+import { afterFirstPaint } from '@/utils/render';
 import { PHASE_LABELS } from '@/constants';
 import { formatTime } from '@/utils/auth';
 import type { ReminderLog } from '@/types';
@@ -25,21 +26,29 @@ export default function IndexPage() {
   const [loading, setLoading] = useState(true);
 
   const load = async () => {
-    setLoading(true);
     try {
-      await ensureLogin();
+      const ok = await ensureLogin({ silent: true });
+      if (!ok) {
+        afterFirstPaint(() => setLoading(false));
+        return;
+      }
       await useAppStore.getState().hydrate();
       const res = await reminderApi.today();
-      setLogs(res.items || []);
+      afterFirstPaint(() => {
+        setLogs(res.items || []);
+        setLoading(false);
+      });
     } catch {
-      setLogs([]);
-    } finally {
-      setLoading(false);
+      afterFirstPaint(() => {
+        setLogs([]);
+        setLoading(false);
+      });
     }
   };
 
   useDidShow(() => {
-    load();
+    setLoading(true);
+    void load();
   });
 
   const handleConfirm = async (logId: string) => {
@@ -107,9 +116,7 @@ export default function IndexPage() {
                 }
               >
                 {log.confirmed ? (
-                  <Cell.Value>
-                    <Tag color="success">已确认</Tag>
-                  </Cell.Value>
+                  <Tag color="success">已确认</Tag>
                 ) : (
                   <Flex wrap="wrap" gap={8} className="index-reminder-actions">
                     <Button

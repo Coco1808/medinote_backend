@@ -1,3 +1,4 @@
+import { View } from '@tarojs/components';
 import { Cell, Tag } from '@taroify/core';
 
 export interface RecordItem {
@@ -18,7 +19,7 @@ export function RecordList({ items, emptyText }: Props) {
   if (items.length === 0) {
     return emptyText ? (
       <Cell>
-        <Cell.Value className="ui-record-empty">{emptyText}</Cell.Value>
+        <View className="ui-record-empty">{emptyText}</View>
       </Cell>
     ) : null;
   }
@@ -35,11 +36,9 @@ export function RecordList({ items, emptyText }: Props) {
           onClick={item.onClick}
         >
           {item.tag && (
-            <Cell.Value>
-              <Tag color={item.tagColor || 'primary'} variant="outlined">
-                {item.tag}
-              </Tag>
-            </Cell.Value>
+            <Tag color={item.tagColor || 'primary'} variant="outlined">
+              {item.tag}
+            </Tag>
           )}
         </Cell>
       ))}

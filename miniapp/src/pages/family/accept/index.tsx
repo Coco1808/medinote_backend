@@ -4,6 +4,7 @@ import Taro, { useRouter } from '@tarojs/taro';
 import {
   PageContainer,
   SectionCard,
+  FormGroup,
   FormInputField,
   AppButton,
 } from '@/ui';
@@ -34,14 +35,14 @@ export default function FamilyAcceptPage() {
   return (
     <PageContainer>
       <SectionCard title="加入家庭共享">
-        <Cell.Group inset>
+        <FormGroup>
           <FormInputField
             label="邀请码"
             value={code}
             placeholder="请输入邀请码"
             onChange={setCode}
           />
-        </Cell.Group>
+        </FormGroup>
         <AppButton block color="primary" style={{ margin: '24px 28px' }} onClick={accept}>
           接受邀请
         </AppButton>
